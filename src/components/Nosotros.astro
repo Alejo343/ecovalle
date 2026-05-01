@@ -1,0 +1,127 @@
+---
+---
+<section id="nosotros" class="nosotros">
+  <div class="container">
+    <div class="grid">
+      <div class="texto">
+        <span class="tag">¿Qué es Ecovalle?</span>
+        <h2 class="section-title">Un movimiento que va más allá de la limpieza</h2>
+        <p>
+          Ecovalle nació en Tuluá como respuesta urgente a la contaminación de espacios públicos,
+          ríos y parques. Pero somos mucho más que una brigada de aseo: somos una plataforma de
+          <strong>liderazgo juvenil, educación ambiental y participación ciudadana</strong>.
+        </p>
+        <p>
+          Liderado por <strong>Natalia Carabali Osejo</strong> y la organización <strong>JADE'N</strong>,
+          el proyecto coordina voluntarios, líderes comunitarios y aliados estratégicos para
+          generar un impacto real y replicable en todo el Valle del Cauca.
+        </p>
+        <ul class="pilares">
+          <li>
+            <span class="icon">🌱</span>
+            <div>
+              <strong>Recuperación de espacios</strong>
+              <p>Jornadas de limpieza en sectores urbanos afectados por residuos sólidos.</p>
+            </div>
+          </li>
+          <li>
+            <span class="icon">🎓</span>
+            <div>
+              <strong>Educación ambiental</strong>
+              <p>Sensibilización comunitaria sobre el impacto de los residuos.</p>
+            </div>
+          </li>
+          <li>
+            <span class="icon">🤝</span>
+            <div>
+              <strong>Liderazgo juvenil</strong>
+              <p>Los jóvenes como agentes de cambio en sus comunidades.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="imagen-wrap">
+        <img
+          src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&auto=format&fit=crop&q=80"
+          alt="Voluntarios en jornada ambiental"
+          loading="lazy"
+        />
+        <div class="badge-fundacion">
+          <span class="num">2025</span>
+          <span class="label">Año de fundación</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .nosotros { background: var(--blanco); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: center;
+  }
+
+  .texto p {
+    color: var(--gris);
+    margin-bottom: 1.25rem;
+    font-size: 1.02rem;
+  }
+
+  .pilares {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-top: 2rem;
+  }
+  .pilares li {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .pilares .icon {
+    font-size: 1.6rem;
+    flex-shrink: 0;
+    margin-top: .1rem;
+  }
+  .pilares strong { display: block; margin-bottom: .2rem; }
+  .pilares p { margin: 0; font-size: .95rem; }
+
+  .imagen-wrap {
+    position: relative;
+    border-radius: 1.5rem;
+    overflow: visible;
+  }
+  .imagen-wrap img {
+    border-radius: 1.5rem;
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    box-shadow: 0 20px 60px rgba(0,0,0,.15);
+  }
+
+  .badge-fundacion {
+    position: absolute;
+    bottom: -1.5rem;
+    left: -1.5rem;
+    background: var(--verde);
+    color: #fff;
+    border-radius: 1rem;
+    padding: 1.25rem 1.5rem;
+    box-shadow: 0 8px 24px rgba(0,0,0,.2);
+    text-align: center;
+  }
+  .badge-fundacion .num   { display: block; font-size: 2rem; font-weight: 700; font-family: 'Playfair Display', serif; }
+  .badge-fundacion .label { font-size: .8rem; opacity: .85; }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; }
+    .imagen-wrap { order: -1; }
+    .imagen-wrap img { height: 300px; }
+    .badge-fundacion { left: 1rem; bottom: -1rem; }
+  }
+</style>

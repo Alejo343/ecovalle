@@ -1,0 +1,144 @@
+---
+const grupos = [
+  { nombre: 'Renacer Urbano', tipo: 'Grupo social', ciudad: 'Cali', descripcion: 'Colaboradores principales en la primera jornada. Viajaron desde Cali con gran compromiso y trabajo en equipo.' },
+  { nombre: 'Escuela de Liderazgo', tipo: 'Organización juvenil', ciudad: 'Valle del Cauca', descripcion: 'Apoyo digital difundiendo los videos y resultados del proceso desde el inicio del proyecto.' },
+];
+
+const empresas = [
+  { nombre: 'Veolia', tipo: 'Empresa de aseo', aporte: 'Recolección final de residuos', icon: '♻️' },
+  { nombre: 'Locales emprendedores', tipo: 'Comercio local', aporte: 'Agua, gorras, guantes, tapabocas y refrigerios', icon: '🏪' },
+];
+---
+<section id="aliados" class="aliados">
+  <div class="container">
+    <div class="encabezado">
+      <span class="tag">Alianzas</span>
+      <h2 class="section-title">Quienes hacen posible Ecovalle</h2>
+      <p class="section-sub">
+        El impacto de Ecovalle crece gracias a la suma de esfuerzos de organizaciones, colectivos
+        y empresas comprometidas con el cambio.
+      </p>
+    </div>
+
+    <h3 class="subtitulo">Grupos sociales</h3>
+    <div class="grupos-grid">
+      {grupos.map((g) => (
+        <div class="grupo-card">
+          <div class="grupo-meta">
+            <span class="tipo">{g.tipo}</span>
+            <span class="ciudad">📍 {g.ciudad}</span>
+          </div>
+          <h4>{g.nombre}</h4>
+          <p>{g.descripcion}</p>
+        </div>
+      ))}
+    </div>
+
+    <h3 class="subtitulo">Empresas colaboradoras</h3>
+    <div class="empresas-grid">
+      {empresas.map((e) => (
+        <div class="empresa-card">
+          <span class="empresa-icon">{e.icon}</span>
+          <div>
+            <strong>{e.nombre}</strong>
+            <span class="empresa-tipo">{e.tipo}</span>
+            <p>{e.aporte}</p>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="cta-alianza">
+      <h3>¿Tu empresa quiere sumarse?</h3>
+      <p>Buscamos aliados que compartan nuestra visión. Contáctanos y construyamos juntos.</p>
+      <a href="#contacto" class="btn btn-primary">Ser aliado estratégico</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .aliados { background: var(--blanco); }
+
+  .encabezado { margin-bottom: 3rem; }
+
+  .subtitulo {
+    font-size: 1.15rem;
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    color: var(--gris);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    margin-bottom: 1.25rem;
+    margin-top: 2.5rem;
+  }
+  .subtitulo:first-of-type { margin-top: 0; }
+
+  .grupos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+  }
+
+  .grupo-card {
+    border: 1px solid #e5e7eb;
+    border-radius: 1rem;
+    padding: 1.5rem;
+    transition: box-shadow .2s;
+  }
+  .grupo-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+
+  .grupo-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: .75rem;
+  }
+  .tipo {
+    font-size: .75rem;
+    background: var(--verde-suave);
+    color: var(--verde);
+    padding: .2rem .65rem;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .ciudad { font-size: .8rem; color: var(--gris); }
+
+  .grupo-card h4 { margin-bottom: .4rem; }
+  .grupo-card p  { font-size: .9rem; color: var(--gris); }
+
+  .empresas-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 3rem;
+  }
+
+  .empresa-card {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+    padding: 1.25rem 1.5rem;
+    border: 1px solid #e5e7eb;
+    border-radius: 1rem;
+  }
+  .empresa-icon { font-size: 2rem; flex-shrink: 0; margin-top: .2rem; }
+  .empresa-card strong { display: block; margin-bottom: .1rem; }
+  .empresa-tipo {
+    font-size: .78rem;
+    color: var(--gris);
+    display: block;
+    margin-bottom: .4rem;
+  }
+  .empresa-card p { font-size: .9rem; color: var(--gris); margin: 0; }
+
+  .cta-alianza {
+    background: linear-gradient(135deg, var(--verde-suave), #c8e6c9);
+    border-radius: 1.5rem;
+    padding: 3rem;
+    text-align: center;
+  }
+  .cta-alianza h3 { font-size: 1.6rem; margin-bottom: .75rem; }
+  .cta-alianza p  { color: var(--gris); margin-bottom: 1.5rem; }
+  .cta-alianza .btn-primary { display: inline-block; }
+</style>

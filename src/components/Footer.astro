@@ -1,0 +1,84 @@
+---
+---
+<footer class="footer">
+  <div class="container footer-inner">
+    <div class="brand">
+      <span class="logo-icon">🌿</span>
+      <span class="logo-text">Ecovalle</span>
+      <p>Transformación ambiental y liderazgo juvenil en el Valle del Cauca.</p>
+    </div>
+    <div class="links">
+      <strong>Navegación</strong>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#impacto">Impacto</a>
+      <a href="#jornadas">Jornadas</a>
+      <a href="#aliados">Aliados</a>
+      <a href="#contacto">Únete</a>
+    </div>
+    <div class="links">
+      <strong>Contacto</strong>
+      <span>Tuluá, Valle del Cauca</span>
+      <span>JADE'N Producción Audiovisual</span>
+      <span>Natalia Carabali Osejo</span>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <p>© {new Date().getFullYear()} Ecovalle — Todos los derechos reservados.</p>
+      <p class="made-with">Hecho con amor por el medio ambiente 🌱</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    background: #111;
+    color: rgba(255,255,255,.8);
+  }
+
+  .footer-inner {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 3rem;
+    padding-block: 4rem 3rem;
+  }
+
+  .brand .logo-icon { font-size: 2rem; }
+  .brand .logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: #fff;
+    margin-left: .4rem;
+  }
+  .brand p { margin-top: .75rem; font-size: .9rem; opacity: .7; max-width: 260px; }
+
+  .links {
+    display: flex;
+    flex-direction: column;
+    gap: .6rem;
+  }
+  .links strong { color: #fff; font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .25rem; }
+  .links a { color: rgba(255,255,255,.65); text-decoration: none; font-size: .9rem; transition: color .15s; }
+  .links a:hover { color: var(--verde-claro); }
+  .links span { font-size: .88rem; opacity: .65; }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.08);
+    padding-block: 1.5rem;
+  }
+  .footer-bottom .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .5rem;
+  }
+  .footer-bottom p { font-size: .85rem; opacity: .5; }
+  .made-with { opacity: .6 !important; }
+
+  @media (max-width: 768px) {
+    .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
+    .footer-bottom .container { flex-direction: column; text-align: center; }
+  }
+</style>

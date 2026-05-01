@@ -1,0 +1,147 @@
+---
+const jornadas = [
+  {
+    fecha: '1 de marzo, 2025',
+    lugar: 'Antigua Terminal de Transporte · Tuluá',
+    descripcion:
+      'Primera jornada oficial de Ecovalle. Recolección de 45 bolsas de basura en alianza con Renacer Urbano desde Cali. Residuos gestionados por Veolia.',
+    logros: ['45 bolsas recolectadas', 'Clasificación de residuos', 'Sensibilización comunitaria'],
+    estado: 'realizada',
+  },
+  {
+    fecha: 'Próximamente',
+    lugar: 'Cali · Valle del Cauca',
+    descripcion:
+      'Segunda jornada en expansión a la capital del departamento. Buscamos voluntarios y aliados locales.',
+    logros: [],
+    estado: 'proxima',
+  },
+  {
+    fecha: 'Próximamente',
+    lugar: 'Palmira · Valle del Cauca',
+    descripcion:
+      'Consolidando presencia en el norte del Valle. Convocatoria abierta para líderes juveniles.',
+    logros: [],
+    estado: 'proxima',
+  },
+];
+---
+<section id="jornadas" class="jornadas">
+  <div class="container">
+    <div class="encabezado">
+      <span class="tag">Actividades</span>
+      <h2 class="section-title">Jornadas ambientales</h2>
+      <p class="section-sub">
+        Cada jornada es un paso más hacia un Valle del Cauca más limpio y consciente.
+      </p>
+    </div>
+    <div class="timeline">
+      {jornadas.map((j) => (
+        <article class={`evento ${j.estado}`}>
+          <div class="evento-header">
+            <div class="dot"></div>
+            <span class={`estado-badge ${j.estado}`}>
+              {j.estado === 'realizada' ? '✅ Realizada' : '🗓️ Próxima'}
+            </span>
+            <time>{j.fecha}</time>
+          </div>
+          <div class="evento-body">
+            <h3>{j.lugar}</h3>
+            <p>{j.descripcion}</p>
+            {j.logros.length > 0 && (
+              <ul class="logros">
+                {j.logros.map((l) => <li>{l}</li>)}
+              </ul>
+            )}
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .jornadas { background: var(--fondo); }
+
+  .encabezado { margin-bottom: 3rem; }
+
+  .timeline {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    position: relative;
+    padding-left: 2rem;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 2px;
+    background: linear-gradient(to bottom, var(--verde), var(--verde-suave));
+    border-radius: 2px;
+  }
+
+  .evento {
+    background: var(--blanco);
+    border-radius: 1rem;
+    padding: 1.75rem 2rem;
+    box-shadow: 0 2px 12px rgba(0,0,0,.06);
+    border-left: 4px solid var(--verde-suave);
+    transition: box-shadow .2s;
+    position: relative;
+  }
+  .evento.realizada { border-left-color: var(--verde); }
+  .evento:hover { box-shadow: 0 6px 24px rgba(0,0,0,.1); }
+
+  .dot {
+    position: absolute;
+    left: -2.65rem;
+    top: 1.85rem;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--verde);
+    border: 3px solid var(--blanco);
+    box-shadow: 0 0 0 2px var(--verde);
+  }
+  .evento.proxima .dot { background: var(--tierra-claro); box-shadow: 0 0 0 2px var(--tierra-claro); }
+
+  .evento-header {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .estado-badge {
+    font-size: .78rem;
+    font-weight: 600;
+    padding: .25rem .75rem;
+    border-radius: 999px;
+  }
+  .estado-badge.realizada { background: var(--verde-suave); color: var(--verde); }
+  .estado-badge.proxima   { background: #fff3e0; color: #e65100; }
+
+  time { font-size: .9rem; color: var(--gris); margin-left: auto; }
+
+  .evento-body h3 { font-size: 1.1rem; margin-bottom: .5rem; }
+  .evento-body p  { color: var(--gris); font-size: .95rem; }
+
+  .logros {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+    margin-top: 1rem;
+  }
+  .logros li {
+    font-size: .82rem;
+    background: var(--verde-suave);
+    color: var(--verde);
+    padding: .3rem .8rem;
+    border-radius: 999px;
+    font-weight: 500;
+  }
+  .logros li::before { content: '• '; }
+</style>

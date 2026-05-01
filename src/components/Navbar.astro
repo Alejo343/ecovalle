@@ -1,0 +1,115 @@
+---
+---
+<header class="navbar">
+  <div class="container nav-inner">
+    <a href="/" class="logo">
+      <span class="logo-icon">🌿</span>
+      <span>Ecovalle</span>
+    </a>
+    <nav class="nav-links">
+      <a href="#nosotros">Nosotros</a>
+      <a href="#impacto">Impacto</a>
+      <a href="#jornadas">Jornadas</a>
+      <a href="#aliados">Aliados</a>
+      <a href="#contacto" class="btn btn-primary nav-cta">Únete</a>
+    </nav>
+    <button class="hamburger" id="menu-toggle" aria-label="Abrir menú">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <nav class="nav-mobile" id="mobile-menu">
+    <a href="#nosotros">Nosotros</a>
+    <a href="#impacto">Impacto</a>
+    <a href="#jornadas">Jornadas</a>
+    <a href="#aliados">Aliados</a>
+    <a href="#contacto" class="btn btn-primary">Únete como voluntario</a>
+  </nav>
+</header>
+
+<script>
+  const toggle = document.getElementById('menu-toggle');
+  const menu   = document.getElementById('mobile-menu');
+  toggle?.addEventListener('click', () => menu?.classList.toggle('open'));
+  menu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+</script>
+
+<style>
+  .navbar {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(255,255,255,.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid #e5e7eb;
+  }
+
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--verde);
+    text-decoration: none;
+  }
+  .logo-icon { font-size: 1.5rem; }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 2rem;
+  }
+  .nav-links a {
+    text-decoration: none;
+    color: var(--texto);
+    font-size: .95rem;
+    font-weight: 500;
+    transition: color .15s;
+  }
+  .nav-links a:hover { color: var(--verde); }
+  .nav-cta { padding: .5rem 1.4rem !important; }
+
+  .hamburger {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: .25rem;
+  }
+  .hamburger span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--texto);
+    border-radius: 2px;
+  }
+
+  .nav-mobile {
+    display: none;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1.25rem 1.5rem 1.5rem;
+    border-top: 1px solid #e5e7eb;
+  }
+  .nav-mobile a {
+    text-decoration: none;
+    color: var(--texto);
+    font-weight: 500;
+  }
+  .nav-mobile.open { display: flex; }
+
+  @media (max-width: 768px) {
+    .nav-links { display: none; }
+    .hamburger { display: flex; }
+  }
+</style>

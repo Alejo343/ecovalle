@@ -1,0 +1,82 @@
+---
+import VolunteerForm from './VolunteerForm.tsx';
+---
+<section id="contacto" class="contacto">
+  <div class="container grid">
+    <div class="info">
+      <span class="tag">Únete</span>
+      <h2 class="section-title">Sé parte del cambio</h2>
+      <p>
+        Ecovalle necesita personas comprometidas, organizaciones con visión y empresas
+        responsables. Juntos podemos transformar el Valle del Cauca.
+      </p>
+      <div class="datos">
+        <div class="dato">
+          <span>📍</span>
+          <div>
+            <strong>Sede principal</strong>
+            <p>Calle 34a N°18-45, Barrio Progresar<br/>Tuluá, Valle del Cauca</p>
+          </div>
+        </div>
+        <div class="dato">
+          <span>🏢</span>
+          <div>
+            <strong>Organización</strong>
+            <p>JADE'N Producción Audiovisual<br/>Liderado por Natalia Carabali Osejo</p>
+          </div>
+        </div>
+        <div class="dato">
+          <span>🌿</span>
+          <div>
+            <strong>Misión</strong>
+            <p>"Comprometidos con la transformación ambiental de nuestra región."</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="formulario-wrap">
+      <div class="formulario-card">
+        <h3>Registro de voluntarios</h3>
+        <p class="form-sub">Completa el formulario y te contactaremos con los detalles de la próxima jornada.</p>
+        <VolunteerForm client:load />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .contacto { background: var(--fondo); }
+
+  .grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .info p { color: var(--gris); margin-bottom: 2rem; font-size: 1.02rem; }
+
+  .datos { display: flex; flex-direction: column; gap: 1.25rem; }
+
+  .dato {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+  }
+  .dato span { font-size: 1.5rem; flex-shrink: 0; margin-top: .2rem; }
+  .dato strong { display: block; margin-bottom: .2rem; }
+  .dato p { color: var(--gris); font-size: .9rem; margin: 0; line-height: 1.5; }
+
+  .formulario-card {
+    background: var(--blanco);
+    border-radius: 1.5rem;
+    padding: 2.5rem;
+    box-shadow: 0 4px 24px rgba(0,0,0,.08);
+  }
+  .formulario-card h3 { font-size: 1.3rem; margin-bottom: .4rem; }
+  .form-sub { color: var(--gris); font-size: .92rem; margin-bottom: 2rem; }
+
+  @media (max-width: 900px) {
+    .grid { grid-template-columns: 1fr; }
+  }
+</style>

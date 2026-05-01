@@ -1,0 +1,25 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navbar from '../components/Navbar.astro';
+import Hero from '../components/Hero.astro';
+import Nosotros from '../components/Nosotros.astro';
+import ImpactCounter from '../components/ImpactCounter.tsx';
+import Jornadas from '../components/Jornadas.astro';
+import Expansion from '../components/Expansion.astro';
+import Aliados from '../components/Aliados.astro';
+import Contacto from '../components/Contacto.astro';
+import Footer from '../components/Footer.astro';
+---
+<Layout>
+  <Navbar />
+  <main>
+    <Hero />
+    <Nosotros />
+    <ImpactCounter client:visible />
+    <Jornadas />
+    <Expansion />
+    <Aliados />
+    <Contacto />
+  </main>
+  <Footer />
+</Layout>
