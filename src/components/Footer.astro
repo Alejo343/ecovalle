@@ -1,84 +1,140 @@
 ---
 ---
 <footer class="footer">
-  <div class="container footer-inner">
-    <div class="brand">
-      <span class="logo-icon">🌿</span>
-      <span class="logo-text">Ecovalle</span>
-      <p>Transformación ambiental y liderazgo juvenil en el Valle del Cauca.</p>
-    </div>
-    <div class="links">
-      <strong>Navegación</strong>
-      <a href="#nosotros">Nosotros</a>
-      <a href="#impacto">Impacto</a>
-      <a href="#jornadas">Jornadas</a>
-      <a href="#aliados">Aliados</a>
-      <a href="#contacto">Únete</a>
-    </div>
-    <div class="links">
-      <strong>Contacto</strong>
-      <span>Tuluá, Valle del Cauca</span>
-      <span>JADE'N Producción Audiovisual</span>
-      <span>Natalia Carabali Osejo</span>
+  <div class="footer-wave" aria-hidden="true">
+    <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+      <path d="M0,40 C250,80 500,10 750,45 C1000,80 1200,20 1440,50 L1440,80 L0,80 Z" fill="var(--noche)"/>
+    </svg>
+  </div>
+
+  <div class="footer-body">
+    <div class="container footer-inner">
+
+      <div class="brand">
+        <a href="/" class="footer-logo">
+          <img src="/logos/ecovalle.png" alt="Ecovalle" class="footer-logo-img" />
+        </a>
+        <p>Transformación ambiental y liderazgo juvenil en el Valle del Cauca.</p>
+        <p class="brand-org">JADE'N · Natalia Carabali Osejo</p>
+      </div>
+
+      <div class="links-col">
+        <strong>Navegación</strong>
+        <a href="#nosotros">Nosotros</a>
+        <a href="#impacto">Impacto</a>
+        <a href="#jornadas">Jornadas</a>
+        <a href="#aliados">Aliados</a>
+        <a href="#contacto">Únete</a>
+      </div>
+
+      <div class="links-col">
+        <strong>Contacto</strong>
+        <span>Tuluá, Valle del Cauca</span>
+        <span>Calle 34a N°18-45</span>
+        <span>Barrio Progresar</span>
+      </div>
+
     </div>
   </div>
+
   <div class="footer-bottom">
-    <div class="container">
+    <div class="container footer-bottom-inner">
       <p>© {new Date().getFullYear()} Ecovalle — Todos los derechos reservados.</p>
-      <p class="made-with">Hecho con amor por el medio ambiente 🌱</p>
+      <p class="made-with">Hecho con amor por el medio ambiente</p>
     </div>
   </div>
 </footer>
 
 <style>
-  .footer {
-    background: #111;
-    color: rgba(255,255,255,.8);
+  .footer { background: var(--pergamino); }
+
+  .footer-wave {
+    line-height: 0;
+    display: block;
+    background: var(--pergamino);
+  }
+  .footer-wave svg { width: 100%; height: 80px; display: block; }
+
+  .footer-body {
+    background: var(--noche);
   }
 
   .footer-inner {
     display: grid;
     grid-template-columns: 2fr 1fr 1fr;
-    gap: 3rem;
+    gap: 3.5rem;
     padding-block: 4rem 3rem;
   }
 
-  .brand .logo-icon { font-size: 2rem; }
-  .brand .logo-text {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.4rem;
-    font-weight: 700;
-    color: #fff;
-    margin-left: .4rem;
+  /* Brand */
+  .footer-logo {
+    display: inline-block;
+    text-decoration: none;
+    margin-bottom: 1rem;
   }
-  .brand p { margin-top: .75rem; font-size: .9rem; opacity: .7; max-width: 260px; }
+  .footer-logo-img {
+    height: 44px;
+    width: auto;
+    object-fit: contain;
+    filter: brightness(0) invert(1);
+    opacity: .85;
+  }
 
-  .links {
+  .brand p {
+    font-size: .88rem;
+    color: rgba(240, 234, 216, .5);
+    max-width: 240px;
+    line-height: 1.65;
+    margin-bottom: .4rem;
+  }
+  .brand-org {
+    font-size: .78rem !important;
+    color: var(--salvia) !important;
+    font-weight: 500;
+    letter-spacing: .04em;
+  }
+
+  /* Link columns */
+  .links-col {
     display: flex;
     flex-direction: column;
-    gap: .6rem;
+    gap: .65rem;
   }
-  .links strong { color: #fff; font-size: .85rem; text-transform: uppercase; letter-spacing: .08em; margin-bottom: .25rem; }
-  .links a { color: rgba(255,255,255,.65); text-decoration: none; font-size: .9rem; transition: color .15s; }
-  .links a:hover { color: var(--verde-claro); }
-  .links span { font-size: .88rem; opacity: .65; }
+  .links-col strong {
+    color: var(--arena);
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    margin-bottom: .3rem;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .links-col a {
+    color: rgba(240, 234, 216, .55);
+    text-decoration: none;
+    font-size: .9rem;
+    transition: color .2s;
+  }
+  .links-col a:hover { color: var(--salvia-suave); }
+  .links-col span { font-size: .88rem; color: rgba(240, 234, 216, .4); }
 
+  /* Bottom bar */
   .footer-bottom {
-    border-top: 1px solid rgba(255,255,255,.08);
-    padding-block: 1.5rem;
+    background: var(--noche);
+    border-top: 1px solid rgba(255,255,255,.06);
+    padding-block: 1.4rem;
   }
-  .footer-bottom .container {
+  .footer-bottom-inner {
     display: flex;
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
     gap: .5rem;
   }
-  .footer-bottom p { font-size: .85rem; opacity: .5; }
-  .made-with { opacity: .6 !important; }
+  .footer-bottom p { font-size: .82rem; color: rgba(240, 234, 216, .3); }
+  .made-with { font-style: italic; }
 
   @media (max-width: 768px) {
-    .footer-inner { grid-template-columns: 1fr; gap: 2rem; }
-    .footer-bottom .container { flex-direction: column; text-align: center; }
+    .footer-inner { grid-template-columns: 1fr; gap: 2.5rem; padding-block: 3rem 2rem; }
+    .footer-bottom-inner { flex-direction: column; text-align: center; }
   }
 </style>

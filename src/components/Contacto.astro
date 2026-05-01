@@ -2,81 +2,185 @@
 import VolunteerForm from './VolunteerForm.tsx';
 ---
 <section id="contacto" class="contacto">
-  <div class="container grid">
-    <div class="info">
-      <span class="tag">Únete</span>
-      <h2 class="section-title">Sé parte del cambio</h2>
-      <p>
-        Ecovalle necesita personas comprometidas, organizaciones con visión y empresas
-        responsables. Juntos podemos transformar el Valle del Cauca.
-      </p>
-      <div class="datos">
-        <div class="dato">
-          <span>📍</span>
-          <div>
-            <strong>Sede principal</strong>
-            <p>Calle 34a N°18-45, Barrio Progresar<br/>Tuluá, Valle del Cauca</p>
-          </div>
-        </div>
-        <div class="dato">
-          <span>🏢</span>
-          <div>
-            <strong>Organización</strong>
-            <p>JADE'N Producción Audiovisual<br/>Liderado por Natalia Carabali Osejo</p>
-          </div>
-        </div>
-        <div class="dato">
-          <span>🌿</span>
-          <div>
-            <strong>Misión</strong>
-            <p>"Comprometidos con la transformación ambiental de nuestra región."</p>
+  <div class="container">
+    <div class="grid">
+
+      <div class="info">
+        <span class="tag">Únete</span>
+        <h2 class="section-title">Sé parte del cambio</h2>
+        <p class="info-lead">
+          Ecovalle necesita personas comprometidas, organizaciones con visión y empresas
+          responsables. Juntos podemos transformar el Valle del Cauca.
+        </p>
+
+        <ul class="datos">
+          <li class="dato">
+            <div class="dato-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/>
+              </svg>
+            </div>
+            <div>
+              <strong>Sede principal</strong>
+              <p>Calle 34a N°18-45, Barrio Progresar<br/>Tuluá, Valle del Cauca</p>
+            </div>
+          </li>
+          <li class="dato">
+            <div class="dato-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/>
+              </svg>
+            </div>
+            <div>
+              <strong>Organización</strong>
+              <p>JADE'N Producción Audiovisual<br/>Liderado por Natalia Carabali Osejo</p>
+              <img src="/logos/jaden.png" alt="JADE'N" class="jaden-logo" />
+            </div>
+          </li>
+          <li class="dato">
+            <div class="dato-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z"/><path d="M12 8v4l3 3"/>
+              </svg>
+            </div>
+            <div>
+              <strong>Misión</strong>
+              <p>"Comprometidos con la transformación ambiental de nuestra región."</p>
+            </div>
+          </li>
+        </ul>
+
+        <div class="social-row">
+          <span class="social-label">Síguenos</span>
+          <div class="social-links">
+            <a href="#" class="social-btn" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/>
+              </svg>
+            </a>
+            <a href="#" class="social-btn" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+              </svg>
+            </a>
           </div>
         </div>
       </div>
-    </div>
-    <div class="formulario-wrap">
-      <div class="formulario-card">
-        <h3>Registro de voluntarios</h3>
-        <p class="form-sub">Completa el formulario y te contactaremos con los detalles de la próxima jornada.</p>
-        <VolunteerForm client:load />
+
+      <div class="formulario-wrap">
+        <div class="formulario-card">
+          <div class="form-header">
+            <h3>Registro de voluntarios</h3>
+            <p>Completa el formulario y te contactaremos con los detalles de la próxima jornada.</p>
+          </div>
+          <VolunteerForm client:load />
+        </div>
       </div>
+
     </div>
   </div>
 </section>
 
 <style>
-  .contacto { background: var(--fondo); }
+  .contacto { background: var(--pergamino); }
 
   .grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
-    gap: 4rem;
+    gap: 5rem;
     align-items: start;
   }
 
-  .info p { color: var(--gris); margin-bottom: 2rem; font-size: 1.02rem; }
+  .info-lead {
+    color: var(--texto-suave);
+    font-size: 1.02rem;
+    margin-bottom: 2.25rem;
+    line-height: 1.75;
+  }
 
-  .datos { display: flex; flex-direction: column; gap: 1.25rem; }
+  .datos {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 1.1rem;
+    margin-bottom: 2.5rem;
+  }
 
   .dato {
     display: flex;
-    gap: 1rem;
+    gap: 1.1rem;
     align-items: flex-start;
   }
-  .dato span { font-size: 1.5rem; flex-shrink: 0; margin-top: .2rem; }
-  .dato strong { display: block; margin-bottom: .2rem; }
-  .dato p { color: var(--gris); font-size: .9rem; margin: 0; line-height: 1.5; }
-
-  .formulario-card {
-    background: var(--blanco);
-    border-radius: 1.5rem;
-    padding: 2.5rem;
-    box-shadow: 0 4px 24px rgba(0,0,0,.08);
+  .dato-icon {
+    width: 2.4rem;
+    height: 2.4rem;
+    background: var(--crema);
+    border: 1px solid var(--arena);
+    border-radius: .85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
   }
-  .formulario-card h3 { font-size: 1.3rem; margin-bottom: .4rem; }
-  .form-sub { color: var(--gris); font-size: .92rem; margin-bottom: 2rem; }
+  .dato-icon svg { width: 15px; height: 15px; color: var(--bosque); }
+  .dato strong { display: block; color: var(--texto); font-size: .93rem; margin-bottom: .2rem; }
+  .dato p { color: var(--texto-suave); font-size: .88rem; margin: 0; line-height: 1.6; }
+
+  .social-row {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .social-label {
+    font-size: .75rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--texto-suave);
+    font-weight: 600;
+  }
+  .social-links { display: flex; gap: .6rem; }
+  .social-btn {
+    width: 2.4rem;
+    height: 2.4rem;
+    background: var(--crema);
+    border: 1px solid var(--arena);
+    border-radius: .85rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--bosque);
+    text-decoration: none;
+    transition: background .2s, transform .2s;
+  }
+  .social-btn:hover { background: var(--bosque); color: var(--pergamino); transform: translateY(-2px); }
+  .social-btn svg { width: 15px; height: 15px; }
+
+  /* Form card */
+  .formulario-card {
+    background: var(--crema);
+    border-radius: 2rem;
+    border: 1px solid var(--arena);
+    overflow: hidden;
+    box-shadow: 0 8px 40px rgba(28, 61, 40, .08);
+  }
+  .form-header {
+    background: var(--bosque);
+    color: var(--pergamino);
+    padding: 2rem 2.25rem 1.75rem;
+  }
+  .form-header h3 {
+    font-size: 1.25rem;
+    margin-bottom: .4rem;
+    color: var(--pergamino);
+  }
+  .form-header p {
+    font-size: .88rem;
+    color: rgba(240, 234, 216, .7);
+    line-height: 1.6;
+    margin: 0;
+  }
 
   @media (max-width: 900px) {
-    .grid { grid-template-columns: 1fr; }
+    .grid { grid-template-columns: 1fr; gap: 3.5rem; }
   }
 </style>

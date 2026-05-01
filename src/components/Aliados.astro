@@ -1,144 +1,262 @@
 ---
 const grupos = [
-  { nombre: 'Renacer Urbano', tipo: 'Grupo social', ciudad: 'Cali', descripcion: 'Colaboradores principales en la primera jornada. Viajaron desde Cali con gran compromiso y trabajo en equipo.' },
-  { nombre: 'Escuela de Liderazgo', tipo: 'Organización juvenil', ciudad: 'Valle del Cauca', descripcion: 'Apoyo digital difundiendo los videos y resultados del proceso desde el inicio del proyecto.' },
+  {
+    nombre: 'Renacer Urbano',
+    tipo: 'Grupo social',
+    ciudad: 'Cali',
+    descripcion: 'Colaboradores principales en la primera jornada. Viajaron desde Cali con gran compromiso y trabajo en equipo.',
+    inicial: 'RU',
+    logo: null,
+  },
+  {
+    nombre: 'Escuela de Liderazgo',
+    tipo: 'Organización juvenil',
+    ciudad: 'Valle del Cauca',
+    descripcion: 'Apoyo digital difundiendo los videos y resultados del proceso desde el inicio del proyecto.',
+    inicial: 'EL',
+    logo: null,
+  },
 ];
 
 const empresas = [
-  { nombre: 'Veolia', tipo: 'Empresa de aseo', aporte: 'Recolección final de residuos', icon: '♻️' },
-  { nombre: 'Locales emprendedores', tipo: 'Comercio local', aporte: 'Agua, gorras, guantes, tapabocas y refrigerios', icon: '🏪' },
+  { nombre: 'Veolia',               tipo: 'Empresa de aseo',  aporte: 'Recolección final y gestión de los residuos recolectados.' },
+  { nombre: 'Locales emprendedores', tipo: 'Comercio local',   aporte: 'Dotación de agua, gorras, guantes, tapabocas y refrigerios.' },
 ];
 ---
 <section id="aliados" class="aliados">
   <div class="container">
+
     <div class="encabezado">
       <span class="tag">Alianzas</span>
       <h2 class="section-title">Quienes hacen posible Ecovalle</h2>
       <p class="section-sub">
-        El impacto de Ecovalle crece gracias a la suma de esfuerzos de organizaciones, colectivos
-        y empresas comprometidas con el cambio.
+        El impacto crece gracias a la suma de esfuerzos de organizaciones,
+        colectivos y empresas comprometidas con el cambio.
       </p>
     </div>
 
-    <h3 class="subtitulo">Grupos sociales</h3>
-    <div class="grupos-grid">
-      {grupos.map((g) => (
-        <div class="grupo-card">
-          <div class="grupo-meta">
-            <span class="tipo">{g.tipo}</span>
-            <span class="ciudad">📍 {g.ciudad}</span>
+    <div class="bloque">
+      <h3 class="bloque-titulo">Grupos sociales</h3>
+      <div class="grupos-grid">
+        {grupos.map((g) => (
+          <div class="grupo-card">
+            <div class="grupo-avatar">{g.inicial}</div>
+            <div class="grupo-info">
+              <div class="grupo-meta">
+                <span class="tipo-badge">{g.tipo}</span>
+                <span class="ciudad-badge">{g.ciudad}</span>
+              </div>
+              <h4>{g.nombre}</h4>
+              <p>{g.descripcion}</p>
+            </div>
           </div>
-          <h4>{g.nombre}</h4>
-          <p>{g.descripcion}</p>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
 
-    <h3 class="subtitulo">Empresas colaboradoras</h3>
-    <div class="empresas-grid">
-      {empresas.map((e) => (
-        <div class="empresa-card">
-          <span class="empresa-icon">{e.icon}</span>
-          <div>
-            <strong>{e.nombre}</strong>
-            <span class="empresa-tipo">{e.tipo}</span>
-            <p>{e.aporte}</p>
+    <div class="bloque">
+      <h3 class="bloque-titulo">Empresas colaboradoras</h3>
+      <div class="empresas-lista">
+        {empresas.map((e, i) => (
+          <div class="empresa-card">
+            <div class="empresa-num">{String(i + 1).padStart(2, '0')}</div>
+            <div class="empresa-info">
+              <strong>{e.nombre}</strong>
+              <span class="empresa-tipo">{e.tipo}</span>
+              <p>{e.aporte}</p>
+            </div>
           </div>
-        </div>
-      ))}
+        ))}
+      </div>
     </div>
 
     <div class="cta-alianza">
-      <h3>¿Tu empresa quiere sumarse?</h3>
-      <p>Buscamos aliados que compartan nuestra visión. Contáctanos y construyamos juntos.</p>
+      <div class="cta-texto">
+        <h3>¿Tu empresa quiere sumarse?</h3>
+        <p>Buscamos aliados que compartan nuestra visión. Construyamos juntos un Valle del Cauca más limpio.</p>
+      </div>
       <a href="#contacto" class="btn btn-primary">Ser aliado estratégico</a>
     </div>
+
   </div>
 </section>
 
 <style>
-  .aliados { background: var(--blanco); }
+  .aliados { background: var(--crema); }
 
-  .encabezado { margin-bottom: 3rem; }
+  .encabezado { margin-bottom: 3.5rem; }
 
-  .subtitulo {
-    font-size: 1.15rem;
-    font-family: 'Inter', sans-serif;
+  .bloque { margin-bottom: 3rem; }
+
+  .bloque-titulo {
+    font-family: 'DM Sans', sans-serif;
+    font-size: .78rem;
     font-weight: 600;
-    color: var(--gris);
+    color: var(--texto-suave);
     text-transform: uppercase;
-    letter-spacing: .08em;
+    letter-spacing: .1em;
     margin-bottom: 1.25rem;
-    margin-top: 2.5rem;
+    display: flex;
+    align-items: center;
+    gap: .75rem;
   }
-  .subtitulo:first-of-type { margin-top: 0; }
+  .bloque-titulo::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--arena);
+    border-radius: 1px;
+  }
 
+  /* Group cards */
   .grupos-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 1.25rem;
-    margin-bottom: 2rem;
   }
 
   .grupo-card {
-    border: 1px solid #e5e7eb;
-    border-radius: 1rem;
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+    background: var(--pergamino);
+    border: 1px solid var(--arena);
+    border-radius: 1.5rem;
     padding: 1.5rem;
-    transition: box-shadow .2s;
+    transition: box-shadow .2s, transform .2s;
   }
-  .grupo-card:hover { box-shadow: 0 6px 20px rgba(0,0,0,.08); }
+  .grupo-card:hover {
+    box-shadow: 0 6px 24px rgba(28, 61, 40, .08);
+    transform: translateY(-2px);
+  }
+
+  .grupo-avatar {
+    width: 3rem;
+    height: 3rem;
+    border-radius: 1rem;
+    background: var(--bosque);
+    color: var(--pergamino);
+    font-family: 'Fraunces', serif;
+    font-size: .95rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    letter-spacing: .04em;
+  }
 
   .grupo-meta {
     display: flex;
-    justify-content: space-between;
+    gap: .5rem;
+    flex-wrap: wrap;
+    margin-bottom: .6rem;
     align-items: center;
-    margin-bottom: .75rem;
   }
-  .tipo {
-    font-size: .75rem;
-    background: var(--verde-suave);
-    color: var(--verde);
+  .tipo-badge {
+    font-size: .7rem;
+    font-weight: 600;
+    background: var(--salvia-palida);
+    color: var(--bosque);
     padding: .2rem .65rem;
     border-radius: 999px;
-    font-weight: 600;
+    border: 1px solid var(--salvia-suave);
   }
-  .ciudad { font-size: .8rem; color: var(--gris); }
+  .ciudad-badge {
+    font-size: .72rem;
+    color: var(--texto-suave);
+  }
 
-  .grupo-card h4 { margin-bottom: .4rem; }
-  .grupo-card p  { font-size: .9rem; color: var(--gris); }
+  .grupo-info h4 { font-size: 1rem; color: var(--texto); margin-bottom: .4rem; }
+  .grupo-info p  { font-size: .88rem; color: var(--texto-suave); line-height: 1.6; margin: 0; }
 
-  .empresas-grid {
+  /* Company list */
+  .empresas-lista {
     display: flex;
     flex-direction: column;
     gap: 1rem;
-    margin-bottom: 3rem;
   }
 
   .empresa-card {
     display: flex;
-    gap: 1.25rem;
+    gap: 1.5rem;
     align-items: flex-start;
-    padding: 1.25rem 1.5rem;
-    border: 1px solid #e5e7eb;
-    border-radius: 1rem;
+    background: var(--pergamino);
+    border: 1px solid var(--arena);
+    border-radius: 1.25rem;
+    padding: 1.4rem 1.75rem;
+    transition: box-shadow .2s;
   }
-  .empresa-icon { font-size: 2rem; flex-shrink: 0; margin-top: .2rem; }
-  .empresa-card strong { display: block; margin-bottom: .1rem; }
-  .empresa-tipo {
-    font-size: .78rem;
-    color: var(--gris);
-    display: block;
-    margin-bottom: .4rem;
-  }
-  .empresa-card p { font-size: .9rem; color: var(--gris); margin: 0; }
+  .empresa-card:hover { box-shadow: 0 4px 18px rgba(28,61,40,.07); }
 
-  .cta-alianza {
-    background: linear-gradient(135deg, var(--verde-suave), #c8e6c9);
-    border-radius: 1.5rem;
-    padding: 3rem;
-    text-align: center;
+  .empresa-num {
+    font-family: 'Fraunces', serif;
+    font-size: 1.6rem;
+    font-weight: 600;
+    color: var(--arena);
+    flex-shrink: 0;
+    line-height: 1;
+    margin-top: .15rem;
   }
-  .cta-alianza h3 { font-size: 1.6rem; margin-bottom: .75rem; }
-  .cta-alianza p  { color: var(--gris); margin-bottom: 1.5rem; }
-  .cta-alianza .btn-primary { display: inline-block; }
+  .empresa-info strong { display: block; color: var(--texto); margin-bottom: .2rem; font-size: .98rem; }
+  .empresa-tipo {
+    font-size: .75rem;
+    color: var(--salvia);
+    font-weight: 500;
+    display: block;
+    margin-bottom: .45rem;
+    text-transform: uppercase;
+    letter-spacing: .05em;
+  }
+  .empresa-info p { font-size: .88rem; color: var(--texto-suave); margin: 0; line-height: 1.6; }
+
+  /* CTA block */
+  .cta-alianza {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+    flex-wrap: wrap;
+    background: var(--bosque);
+    color: var(--pergamino);
+    border-radius: 2rem;
+    padding: 2.75rem 3rem;
+    margin-top: 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .cta-alianza::before {
+    content: '';
+    position: absolute;
+    right: -40px;
+    bottom: -40px;
+    width: 180px;
+    height: 260px;
+    background: rgba(255,255,255,.04);
+    border-radius: 50% 30% 50% 40%;
+    transform: rotate(-20deg);
+  }
+  .cta-texto h3 {
+    font-size: 1.4rem;
+    color: var(--pergamino);
+    margin-bottom: .5rem;
+  }
+  .cta-texto p {
+    color: rgba(240, 234, 216, .7);
+    font-size: .95rem;
+    max-width: 440px;
+    line-height: 1.65;
+    margin: 0;
+  }
+  .cta-alianza .btn-primary {
+    background: var(--terracota);
+    white-space: nowrap;
+    flex-shrink: 0;
+    position: relative;
+    z-index: 1;
+  }
+
+  @media (max-width: 768px) {
+    .cta-alianza { flex-direction: column; padding: 2rem; align-items: flex-start; }
+  }
 </style>

@@ -1,10 +1,9 @@
 ---
 ---
-<header class="navbar">
+<header class="navbar" id="navbar">
   <div class="container nav-inner">
     <a href="/" class="logo">
-      <span class="logo-icon">🌿</span>
-      <span>Ecovalle</span>
+      <img class="logo-img" src="/logos/ecovalle.png" alt="Ecovalle" />
     </a>
     <nav class="nav-links">
       <a href="#nosotros">Nosotros</a>
@@ -22,15 +21,29 @@
     <a href="#impacto">Impacto</a>
     <a href="#jornadas">Jornadas</a>
     <a href="#aliados">Aliados</a>
-    <a href="#contacto" class="btn btn-primary">Únete como voluntario</a>
+    <a href="#contacto" class="btn btn-primary" style="text-align:center;">Únete como voluntario</a>
   </nav>
 </header>
 
 <script>
   const toggle = document.getElementById('menu-toggle');
   const menu   = document.getElementById('mobile-menu');
+  const navbar = document.getElementById('navbar');
+
   toggle?.addEventListener('click', () => menu?.classList.toggle('open'));
-  menu?.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+  menu?.querySelectorAll('a').forEach(a =>
+    a.addEventListener('click', () => menu.classList.remove('open'))
+  );
+
+  const onScroll = () => {
+    if (window.scrollY > 60) {
+      navbar?.classList.add('scrolled');
+    } else {
+      navbar?.classList.remove('scrolled');
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 </script>
 
 <style>
@@ -38,29 +51,37 @@
     position: fixed;
     top: 0; left: 0; right: 0;
     z-index: 100;
-    background: rgba(255,255,255,.95);
-    backdrop-filter: blur(8px);
-    border-bottom: 1px solid #e5e7eb;
+    transition: background .35s, box-shadow .35s, backdrop-filter .35s;
+  }
+
+  .navbar.scrolled {
+    background: rgba(250, 245, 236, 0.96);
+    backdrop-filter: blur(12px);
+    box-shadow: 0 1px 0 var(--arena);
   }
 
   .nav-inner {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 68px;
+    height: 70px;
   }
 
   .logo {
     display: flex;
     align-items: center;
-    gap: .5rem;
-    font-family: 'Playfair Display', serif;
-    font-size: 1.3rem;
-    font-weight: 700;
-    color: var(--verde);
     text-decoration: none;
   }
-  .logo-icon { font-size: 1.5rem; }
+  .logo-img {
+    height: 42px;
+    width: auto;
+    object-fit: contain;
+    /* Invert to white on dark hero, remove on scroll */
+    filter: brightness(0) invert(1);
+    transition: filter .35s;
+  }
+
+  .navbar.scrolled .logo-img { filter: none; }
 
   .nav-links {
     display: flex;
@@ -69,13 +90,18 @@
   }
   .nav-links a {
     text-decoration: none;
-    color: var(--texto);
-    font-size: .95rem;
+    color: rgba(250, 245, 236, .8);
+    font-size: .92rem;
     font-weight: 500;
-    transition: color .15s;
+    transition: color .2s;
   }
-  .nav-links a:hover { color: var(--verde); }
-  .nav-cta { padding: .5rem 1.4rem !important; }
+  .nav-links a:not(.btn):hover { color: var(--pergamino); }
+
+  .navbar.scrolled .nav-links a:not(.btn)       { color: var(--texto-suave); }
+  .navbar.scrolled .nav-links a:not(.btn):hover { color: var(--bosque); }
+
+  .nav-cta { padding: .5rem 1.5rem !important; }
+  .navbar.scrolled .nav-cta { background: var(--bosque); color: var(--pergamino) !important; }
 
   .hamburger {
     display: none;
@@ -84,22 +110,25 @@
     background: none;
     border: none;
     cursor: pointer;
-    padding: .25rem;
+    padding: .3rem;
   }
   .hamburger span {
     display: block;
     width: 24px;
     height: 2px;
-    background: var(--texto);
+    background: var(--pergamino);
     border-radius: 2px;
+    transition: background .35s;
   }
+  .navbar.scrolled .hamburger span { background: var(--texto); }
 
   .nav-mobile {
     display: none;
     flex-direction: column;
     gap: 1rem;
     padding: 1.25rem 1.5rem 1.5rem;
-    border-top: 1px solid #e5e7eb;
+    background: var(--pergamino);
+    border-top: 1px solid var(--arena);
   }
   .nav-mobile a {
     text-decoration: none;
@@ -109,7 +138,7 @@
   .nav-mobile.open { display: flex; }
 
   @media (max-width: 768px) {
-    .nav-links { display: none; }
-    .hamburger { display: flex; }
+    .nav-links  { display: none; }
+    .hamburger  { display: flex; }
   }
 </style>

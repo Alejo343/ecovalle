@@ -2,7 +2,9 @@
   "permissions": {
     "allow": [
       "Bash(npm create *)",
-      "Bash(npm run *)"
+      "Bash(npm run *)",
+      "Bash(Get-ChildItem -Path \"c:\\\\Users\\\\David\\\\Documents\\\\ecovalle\" -Recurse -File)",
+      "Bash(Select-Object FullName)"
     ]
   }
 }
