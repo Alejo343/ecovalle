@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from "react";
 
 interface Stat {
   value: number;
@@ -8,10 +8,30 @@ interface Stat {
 }
 
 const stats: Stat[] = [
-  { value: 45,  suffix: '',  label: 'Bolsas de basura', detail: 'recolectadas en la 1ª jornada' },
-  { value: 1,   suffix: 'ª', label: 'Jornada ambiental', detail: 'realizada el 1 de marzo, 2025' },
-  { value: 2,   suffix: '',  label: 'Aliados estratégicos', detail: 'organizaciones comprometidas' },
-  { value: 6,   suffix: '',  label: 'Municipios en expansión', detail: 'en el Valle del Cauca' },
+  {
+    value: 45,
+    suffix: "",
+    label: "Bolsas de basura",
+    detail: "recolectadas en la 1ª jornada",
+  },
+  {
+    value: 1,
+    suffix: "ª",
+    label: "Jornada ambiental",
+    detail: "realizada el 1 de marzo, 2026",
+  },
+  {
+    value: 2,
+    suffix: "",
+    label: "Aliados estratégicos",
+    detail: "organizaciones comprometidas",
+  },
+  {
+    value: 6,
+    suffix: "",
+    label: "Municipios en expansión",
+    detail: "en el Valle del Cauca",
+  },
 ];
 
 function Counter({ value, suffix }: { value: number; suffix: string }) {
@@ -30,26 +50,40 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
           let current = 0;
           const timer = setInterval(() => {
             current += increment;
-            if (current >= value) { setCount(value); clearInterval(timer); }
-            else setCount(Math.floor(current));
+            if (current >= value) {
+              setCount(value);
+              clearInterval(timer);
+            } else setCount(Math.floor(current));
           }, duration / steps);
         }
       },
-      { threshold: 0.3 }
+      { threshold: 0.3 },
     );
     if (ref.current) observer.observe(ref.current);
     return () => observer.disconnect();
   }, [value]);
 
-  return <span ref={ref}>{count}{suffix}</span>;
+  return (
+    <span ref={ref}>
+      {count}
+      {suffix}
+    </span>
+  );
 }
 
 export default function ImpactCounter() {
   return (
     <section className="eco-impacto" id="impacto">
       <div className="eco-wave-top" aria-hidden="true">
-        <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-          <path d="M0,30 C300,80 700,0 1000,40 C1200,65 1350,50 1440,35 L1440,0 L0,0 Z" fill="var(--pergamino)"/>
+        <svg
+          viewBox="0 0 1440 80"
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="none"
+        >
+          <path
+            d="M0,30 C300,80 700,0 1000,40 C1200,65 1350,50 1440,35 L1440,0 L0,0 Z"
+            fill="var(--pergamino)"
+          />
         </svg>
       </div>
 
@@ -58,13 +92,17 @@ export default function ImpactCounter() {
           <span className="eco-tag">Nuestro impacto</span>
           <h2 className="eco-title">Números que hablan por sí solos</h2>
           <p className="eco-sub">
-            Desde la primera jornada en la antigua terminal de Tuluá,
-            los resultados demuestran que la acción colectiva transforma.
+            Desde la primera jornada en la antigua terminal de Tuluá, los
+            resultados demuestran que la acción colectiva transforma.
           </p>
         </div>
         <div className="eco-grid">
           {stats.map((s, i) => (
-            <div key={s.label} className="eco-card" style={{ animationDelay: `${i * 0.1}s` }}>
+            <div
+              key={s.label}
+              className="eco-card"
+              style={{ animationDelay: `${i * 0.1}s` }}
+            >
               <div className="eco-num">
                 <Counter value={s.value} suffix={s.suffix} />
               </div>
@@ -76,8 +114,15 @@ export default function ImpactCounter() {
       </div>
 
       <div className="eco-wave-bottom" aria-hidden="true">
-        <svg viewBox="0 0 1440 80" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-          <path d="M0,40 C200,80 500,10 800,50 C1050,80 1280,30 1440,45 L1440,80 L0,80 Z" fill="var(--pergamino)"/>
+        <svg
+          viewBox="0 0 1440 80"
+          xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="none"
+        >
+          <path
+            d="M0,40 C200,80 500,10 800,50 C1050,80 1280,30 1440,45 L1440,80 L0,80 Z"
+            fill="var(--pergamino)"
+          />
         </svg>
       </div>
 

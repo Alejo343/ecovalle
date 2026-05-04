@@ -1,82 +1,112 @@
 ---
 const jornadas = [
   {
-    num: '01',
-    fecha: '1 de marzo, 2025',
-    lugar: 'Antigua Terminal de Transporte',
-    ciudad: 'Tuluá, Valle del Cauca',
+    num: "01",
+    fecha: "1 de marzo, 2026",
+    lugar: "Antigua Terminal de Transporte",
+    ciudad: "Tuluá, Valle del Cauca",
     descripcion:
-      'Primera jornada oficial de Ecovalle. En alianza con Renacer Urbano desde Cali, se recolectaron 45 bolsas de basura. Los residuos fueron gestionados por Veolia.',
-    logros: ['45 bolsas recolectadas', 'Clasificación de residuos', 'Sensibilización comunitaria'],
-    estado: 'realizada',
+      "Primera jornada oficial de Ecovalle. En alianza con Renacer Urbano desde Cali, se recolectaron 45 bolsas de basura. Los residuos fueron gestionados por Veolia.",
+    logros: [
+      "45 bolsas recolectadas",
+      "Clasificación de residuos",
+      "Sensibilización comunitaria",
+    ],
+    estado: "realizada",
   },
   {
-    num: '02',
-    fecha: 'Próximamente',
-    lugar: 'Por definir',
-    ciudad: 'Cali, Valle del Cauca',
+    num: "02",
+    fecha: "Próximamente",
+    lugar: "Por definir",
+    ciudad: "Cali, Valle del Cauca",
     descripcion:
-      'Segunda jornada en expansión a la capital del departamento. Buscamos voluntarios y aliados locales para ampliar el movimiento.',
+      "Segunda jornada en expansión a la capital del departamento. Buscamos voluntarios y aliados locales para ampliar el movimiento.",
     logros: [],
-    estado: 'proxima',
+    estado: "proxima",
   },
   {
-    num: '03',
-    fecha: 'Próximamente',
-    lugar: 'Por definir',
-    ciudad: 'Palmira, Valle del Cauca',
+    num: "03",
+    fecha: "Próximamente",
+    lugar: "Por definir",
+    ciudad: "Palmira, Valle del Cauca",
     descripcion:
-      'Consolidando presencia en el norte del Valle. Convocatoria abierta para líderes juveniles comprometidos con el cambio.',
+      "Consolidando presencia en el norte del Valle. Convocatoria abierta para líderes juveniles comprometidos con el cambio.",
     logros: [],
-    estado: 'proxima',
+    estado: "proxima",
   },
 ];
 ---
+
 <section id="jornadas" class="jornadas">
   <div class="container">
     <div class="encabezado">
       <span class="tag">Actividades</span>
       <h2 class="section-title">Jornadas ambientales</h2>
       <p class="section-sub">
-        Cada jornada es una página nueva en la historia de un Valle del Cauca más consciente.
+        Cada jornada es una página nueva en la historia de un Valle del Cauca
+        más consciente.
       </p>
     </div>
 
     <div class="timeline">
       <div class="timeline-line" aria-hidden="true"></div>
-      {jornadas.map((j) => (
-        <article class={`evento ${j.estado}`}>
-          <div class="evento-dot" aria-hidden="true">
-            <span class="dot-num">{j.num}</span>
-          </div>
-          <div class="evento-card">
-            <div class="evento-meta">
-              <span class={`estado-pill ${j.estado}`}>
-                {j.estado === 'realizada' ? 'Realizada' : 'Próxima'}
-              </span>
-              <time class="evento-fecha">{j.fecha}</time>
+      {
+        jornadas.map((j) => (
+          <article class={`evento ${j.estado}`}>
+            <div class="evento-dot" aria-hidden="true">
+              <span class="dot-num">{j.num}</span>
             </div>
-            <h3 class="evento-lugar">{j.lugar}</h3>
-            <p class="evento-ciudad">{j.ciudad}</p>
-            <p class="evento-desc">{j.descripcion}</p>
-            {j.logros.length > 0 && (
-              <ul class="logros">
-                {j.logros.map((l) => <li>{l}</li>)}
-              </ul>
-            )}
-          </div>
-        </article>
-      ))}
+            <div class="evento-card">
+              <div class="evento-meta">
+                <span class={`estado-pill ${j.estado}`}>
+                  {j.estado === "realizada" ? "Realizada" : "Próxima"}
+                </span>
+                <time class="evento-fecha">{j.fecha}</time>
+              </div>
+              <h3 class="evento-lugar">{j.lugar}</h3>
+              <p class="evento-ciudad">{j.ciudad}</p>
+              <p class="evento-desc">{j.descripcion}</p>
+              {j.logros.length > 0 && (
+                <ul class="logros">
+                  {j.logros.map((l) => (
+                    <li>{l}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </article>
+        ))
+      }
     </div>
 
     <div class="galeria">
       <p class="galeria-titulo">Galería · Primera jornada, Tuluá</p>
       <div class="galeria-grid">
-        <img src="/fotos/img26.jpg" alt="Jornada ambiental Ecovalle" loading="lazy" />
-        <img src="/fotos/img49.jpg" alt="Jornada ambiental Ecovalle" loading="lazy" />
-        <img src="/fotos/img50.jpg" alt="Jornada ambiental Ecovalle" loading="lazy" />
-        <img src="/fotos/img51.jpg" alt="Jornada ambiental Ecovalle" loading="lazy" />
-        <img src="/fotos/img52.jpg" alt="Jornada ambiental Ecovalle" loading="lazy" />
+        <img
+          src="/fotos/img26.jpg"
+          alt="Jornada ambiental Ecovalle"
+          loading="lazy"
+        />
+        <img
+          src="/fotos/img49.jpg"
+          alt="Jornada ambiental Ecovalle"
+          loading="lazy"
+        />
+        <img
+          src="/fotos/img50.jpg"
+          alt="Jornada ambiental Ecovalle"
+          loading="lazy"
+        />
+        <img
+          src="/fotos/img51.jpg"
+          alt="Jornada ambiental Ecovalle"
+          loading="lazy"
+        />
+        <img
+          src="/fotos/img52.jpg"
+          alt="Jornada ambiental Ecovalle"
+          loading="lazy"
+        />
       </div>
     </div>
 
@@ -88,9 +118,13 @@ const jornadas = [
 </section>
 
 <style>
-  .jornadas { background: var(--crema); }
+  .jornadas {
+    background: var(--crema);
+  }
 
-  .encabezado { margin-bottom: 3.5rem; }
+  .encabezado {
+    margin-bottom: 3.5rem;
+  }
 
   /* Timeline layout */
   .timeline {
@@ -107,7 +141,11 @@ const jornadas = [
     top: 1.35rem;
     bottom: 1.35rem;
     width: 2px;
-    background: linear-gradient(to bottom, var(--bosque) 0%, var(--salvia-suave) 100%);
+    background: linear-gradient(
+      to bottom,
+      var(--bosque) 0%,
+      var(--salvia-suave) 100%
+    );
     border-radius: 2px;
   }
 
@@ -118,7 +156,9 @@ const jornadas = [
     gap: 0;
     padding-bottom: 2rem;
   }
-  .evento:last-child { padding-bottom: 0; }
+  .evento:last-child {
+    padding-bottom: 0;
+  }
 
   .evento-dot {
     position: absolute;
@@ -132,36 +172,44 @@ const jornadas = [
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    box-shadow: 0 0 0 4px var(--crema), 0 0 0 6px var(--salvia-suave);
+    box-shadow:
+      0 0 0 4px var(--crema),
+      0 0 0 6px var(--salvia-suave);
     z-index: 1;
   }
   .evento.proxima .evento-dot {
     background: var(--arena);
-    box-shadow: 0 0 0 4px var(--crema), 0 0 0 6px var(--arena);
+    box-shadow:
+      0 0 0 4px var(--crema),
+      0 0 0 6px var(--arena);
   }
   .dot-num {
-    font-family: 'Fraunces', serif;
-    font-size: .78rem;
+    font-family: "Fraunces", serif;
+    font-size: 0.78rem;
     font-weight: 700;
     color: var(--pergamino);
     line-height: 1;
   }
-  .evento.proxima .dot-num { color: var(--texto-suave); }
+  .evento.proxima .dot-num {
+    color: var(--texto-suave);
+  }
 
   .evento-card {
     background: var(--pergamino);
     border-radius: 1.5rem;
     padding: 1.75rem 2rem;
     border: 1px solid var(--arena);
-    box-shadow: 0 2px 16px rgba(28, 61, 40, .055);
+    box-shadow: 0 2px 16px rgba(28, 61, 40, 0.055);
     width: 100%;
-    transition: box-shadow .2s, transform .2s;
+    transition:
+      box-shadow 0.2s,
+      transform 0.2s;
   }
   .evento.realizada .evento-card {
     border-left: 4px solid var(--bosque);
   }
   .evento-card:hover {
-    box-shadow: 0 8px 32px rgba(28, 61, 40, .1);
+    box-shadow: 0 8px 32px rgba(28, 61, 40, 0.1);
     transform: translateX(4px);
   }
 
@@ -169,23 +217,29 @@ const jornadas = [
     display: flex;
     align-items: center;
     gap: 1rem;
-    margin-bottom: .85rem;
+    margin-bottom: 0.85rem;
     flex-wrap: wrap;
   }
 
   .estado-pill {
-    font-size: .72rem;
+    font-size: 0.72rem;
     font-weight: 600;
-    padding: .25rem .85rem;
+    padding: 0.25rem 0.85rem;
     border-radius: 999px;
-    letter-spacing: .04em;
+    letter-spacing: 0.04em;
     text-transform: uppercase;
   }
-  .estado-pill.realizada { background: var(--salvia-suave); color: var(--bosque); }
-  .estado-pill.proxima   { background: var(--arena);        color: var(--tierra); }
+  .estado-pill.realizada {
+    background: var(--salvia-suave);
+    color: var(--bosque);
+  }
+  .estado-pill.proxima {
+    background: var(--arena);
+    color: var(--tierra);
+  }
 
   .evento-fecha {
-    font-size: .85rem;
+    font-size: 0.85rem;
     color: var(--texto-suave);
     margin-left: auto;
   }
@@ -193,17 +247,17 @@ const jornadas = [
   .evento-lugar {
     font-size: 1.15rem;
     color: var(--texto);
-    margin-bottom: .2rem;
+    margin-bottom: 0.2rem;
   }
   .evento-ciudad {
-    font-size: .82rem;
+    font-size: 0.82rem;
     color: var(--salvia);
     font-weight: 500;
-    margin-bottom: .9rem;
-    letter-spacing: .02em;
+    margin-bottom: 0.9rem;
+    letter-spacing: 0.02em;
   }
   .evento-desc {
-    font-size: .95rem;
+    font-size: 0.95rem;
     color: var(--texto-suave);
     line-height: 1.7;
     margin: 0;
@@ -213,16 +267,16 @@ const jornadas = [
     list-style: none;
     display: flex;
     flex-wrap: wrap;
-    gap: .5rem;
+    gap: 0.5rem;
     margin-top: 1.1rem;
   }
   .logros li {
-    font-size: .8rem;
+    font-size: 0.8rem;
     font-weight: 500;
     background: var(--crema);
     color: var(--bosque);
     border: 1px solid var(--salvia-suave);
-    padding: .28rem .85rem;
+    padding: 0.28rem 0.85rem;
     border-radius: 999px;
   }
 
@@ -231,9 +285,9 @@ const jornadas = [
     margin-top: 3.5rem;
   }
   .galeria-titulo {
-    font-size: .75rem;
+    font-size: 0.75rem;
     text-transform: uppercase;
-    letter-spacing: .1em;
+    letter-spacing: 0.1em;
     color: var(--texto-suave);
     font-weight: 600;
     margin-bottom: 1rem;
@@ -241,7 +295,7 @@ const jornadas = [
   .galeria-grid {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: .75rem;
+    gap: 0.75rem;
   }
   .galeria-grid img {
     width: 100%;
@@ -249,18 +303,24 @@ const jornadas = [
     object-fit: cover;
     border-radius: 1rem;
     border: 1px solid var(--arena);
-    transition: transform .25s, box-shadow .25s;
+    transition:
+      transform 0.25s,
+      box-shadow 0.25s;
     cursor: zoom-in;
   }
   .galeria-grid img:hover {
     transform: scale(1.04);
-    box-shadow: 0 8px 28px rgba(28,61,40,.18);
+    box-shadow: 0 8px 28px rgba(28, 61, 40, 0.18);
     z-index: 1;
     position: relative;
   }
   @media (max-width: 600px) {
-    .galeria-grid { grid-template-columns: repeat(3, 1fr); }
-    .galeria-grid img:nth-child(n+4) { display: none; }
+    .galeria-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .galeria-grid img:nth-child(n + 4) {
+      display: none;
+    }
   }
 
   /* CTA */
@@ -283,9 +343,20 @@ const jornadas = [
   }
 
   @media (max-width: 768px) {
-    .timeline { padding-left: 3rem; }
-    .evento-dot { left: -1.9rem; width: 2.2rem; height: 2.2rem; }
-    .evento-card { padding: 1.25rem 1.5rem; }
-    .jornadas-cta { flex-direction: column; align-items: flex-start; }
+    .timeline {
+      padding-left: 3rem;
+    }
+    .evento-dot {
+      left: -1.9rem;
+      width: 2.2rem;
+      height: 2.2rem;
+    }
+    .evento-card {
+      padding: 1.25rem 1.5rem;
+    }
+    .jornadas-cta {
+      flex-direction: column;
+      align-items: flex-start;
+    }
   }
 </style>
